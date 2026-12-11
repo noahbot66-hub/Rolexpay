@@ -1,0 +1,52 @@
+services:
+  - type: web_service
+    name: rolexpay-vtu-api
+    env: node
+    plan: free
+    branch: main
+    buildCommand: |
+      cd server && npm install
+    startCommand: cd server && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: MONGODB_URI
+        value: "mongodb+srv://demo_user:DemoPass123@cluster0.mongodb.net/rolexpay?retryWrites=true&w=majority"
+      - key: JWT_SECRET
+        value: "demo_jwt_secret_replace_with_real_value_please"
+      - key: CLIENT_URL
+        value: "https://rolexpay-vtu-client.onrender.com"
+      - key: PAYSTACK_SECRET_KEY
+        value: "sk_test_DEMOKEY123456"
+      - key: PAYSTACK_CALLBACK_URL
+        value: "https://rolexpay-vtu-api.onrender.com/api/paystack/callback"
+      - key: VTU_PROVIDER
+        value: "clubkonnect"
+      - key: CLUBKONNECT_USER_ID
+        value: "DEMO_USER_ID"
+      - key: CLUBKONNECT_API_KEY
+        value: "DEMO_API_KEY"
+      - key: CLUBKONNECT_CALLBACK_URL
+        value: "https://rolexpay-vtu-api.onrender.com/api/providers/clubkonnect/callback"
+      - key: CLUBKONNECT_API_URL
+        value: "https://www.nellobytesystems.com"
+      - key: PEYFLEX_API_KEY
+        value: "DEMO_PEYFLEX_KEY"
+      - key: PEYFLEX_API_URL
+        value: "https://client.peyflex.com.ng"
+
+  - type: static_site
+    name: rolexpay-vtu-client
+    env: static
+    plan: free
+    branch: main
+    buildCommand: cd client && npm install && npm run build
+    publishPath: client/build
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: REACT_APP_API_BASE_URL
+        value: "https://rolexpay-vtu-api.onrender.com"
